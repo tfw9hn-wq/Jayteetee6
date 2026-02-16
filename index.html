@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joselyne Tessa Tonleu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Karla:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ochre: #D4A574;
+            --terracotta: #C25B3C;
+            --deep-green: #2F5233;
+            --cream: #FBF7F0;
+            --charcoal: #2A2625;
+            --soft-gold: #E8D4B8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Karla', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #F5EFE6 100%);
+            color: var(--charcoal);
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Decorative background elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -30%;
+            left: -15%;
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(47, 82, 51, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, 30px) scale(1.05); }
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInDown 1s ease-out;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 600;
+            color: var(--deep-green);
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+        
+        .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--terracotta);
+            font-style: italic;
+            font-weight: 400;
+        }
+        
+        .location {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 20px;
+            background: rgba(212, 165, 116, 0.2);
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--charcoal);
+            letter-spacing: 0.5px;
+        }
+        
+        .content {
+            display: grid;
+            gap: 50px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--ochre);
+            position: relative;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+        
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: linear-gradient(to bottom, var(--terracotta), var(--ochre));
+            transition: height 0.6s ease;
+        }
+        
+        .card:hover::before {
+            height: 100%;
+        }
+        
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--deep-green);
+            margin-bottom: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .card-title::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--terracotta);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        .card-content {
+            font-size: 1.05rem;
+            color: var(--charcoal);
+            line-height: 1.8;
+        }
+        
+        .card-content strong {
+            color: var(--deep-green);
+            font-weight: 500;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, rgba(212, 165, 116, 0.3) 0%, rgba(212, 165, 116, 0.1) 100%);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(47, 82, 51, 0.2);
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .decorative-line {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(to right, var(--terracotta), var(--ochre));
+            margin: 0 auto 20px;
+        }
+        
+        footer p {
+            color: var(--deep-green);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+            
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .card {
+                padding: 30px;
+            }
+            
+            .card-title {
+                font-size: 1.5rem;
+            }
+            
+            .card-content {
+                font-size: 1rem;
+            }
+        }
+        
+        /* Subtle texture overlay */
+        .texture-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="texture-overlay"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Joselyne Tessa Tonleu</h1>
+            <p class="subtitle">Future Internist</p>
+            <span class="location">Baltimore, Maryland</span>
+        </header>
+        
+        <div class="content">
+            <div class="card">
+                <h2 class="card-title">A Defining Moment</h2>
+                <div class="card-content">
+                    During medical school, I listened to a firefighter describe how living with <span class="highlight">Crohn's disease</span> and undergoing a total colectomy completely reshaped his life and habits. His story reminded me that medicine isn't just about treating disease—it's about understanding how illness transforms the everyday rhythms of living, and walking alongside people as they rebuild their lives around new realities.
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title">Why Internal Medicine</h2>
+                <div class="card-content">
+                    I'm heading into <strong>Internal Medicine</strong> because I want to provide medical care for as many people as possible. I'm drawn to the breadth of the field—the ability to address both <span class="highlight">acute and chronic problems</span>, to follow patients through different seasons of illness and health, and to be a constant presence in their care journey. Internal medicine allows me to be both diagnostician and long-term partner in wellness.
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title">Heritage & Language</h2>
+                <div class="card-content">
+                    I am a <span class="highlight">native French speaker</span>, and my <strong>Cameroonian culture</strong> is deeply important to me. It shapes how I see community, family, and care. Growing up between languages and cultures taught me that effective communication in medicine requires more than fluency—it demands cultural humility, an openness to different ways of expressing pain and healing, and a recognition that health exists within the context of identity.
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title">Beyond Medicine</h2>
+                <div class="card-content">
+                    Outside of the hospital, my Cameroonian roots keep me grounded. Whether it's cooking traditional dishes, speaking French with family, or staying connected to the rhythms and values of home, these moments remind me why I became a doctor: to serve communities with both <span class="highlight">clinical excellence and cultural understanding</span>.
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <div class="decorative-line"></div>
+            <p>"Medicine is both science and service, rooted in compassion."</p>
+        </footer>
+    </div>
+</body>
+</html>
